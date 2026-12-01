@@ -462,7 +462,7 @@ footer{padding:26px 0 40px;color:var(--ink-3);font-size:14px;display:flex;flex-w
   const phone = (c, dur, first) => `<div class="phone" style="--dur:${dur}s"><div class="notch"></div><div class="screen">${c.mobile ? `<picture>${c.mobileAvif ? `<source srcset="${esc(c.mobileAvif)}" type="image/avif">` : ''}<img src="${esc(c.mobile)}" alt="Сайт ${esc(c.title)} на телефоне" ${first ? 'fetchpriority="high"' : 'loading="lazy"'} data-shift></picture>` : ''}</div></div>`;
   const fan = $('fan');
   const withShots = cases.filter((c) => c.mobile);
-  if (withShots.length && !fan.children.length) fan.innerHTML = withShots.slice(0, 3).map((c, i) => phone(c, 20 + i * 4, i === 0)).join('');
+  if (withShots.length) fan.innerHTML = withShots.slice(0, 3).map((c, i) => phone(c, 20 + i * 4, i === 0)).join('');
   else { fan.classList.add('empty'); fan.textContent = 'Здесь появятся ваши работы: скажите Клоду «добавь в витрину сайт …»'; }
 
   const story = (c) => [['Задача', c.task], ['Что сделал', c.did], ['Результат', c.result]].filter(([, v]) => v).map(([k, v]) => `<li><b>${k}</b><span>${esc(v)}</span></li>`).join('');
