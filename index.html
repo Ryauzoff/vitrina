@@ -45,6 +45,9 @@ h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.02em;margin
 .btn-ghost:hover{background:var(--line)}
 .btn svg{width:18px;height:18px;flex:none}
 .top .btn{padding:11px 18px;font-size:14px}
+/* кнопка MAX на первом экране – чёрная с белым логотипом */
+.hero .btn-ghost[data-copy]{background:var(--ink);color:#fff}
+.hero .btn-ghost[data-copy]:hover{background:#000}
 
 /* первый экран */
 .hero{display:grid;gap:32px;padding:32px 0 48px;align-items:center}
@@ -86,7 +89,7 @@ h1 em{font-style:normal;color:var(--accent)}
 section.block{padding:72px 0;border-top:1px solid var(--line)}
 .block-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 30px;margin-bottom:40px}
 .block-head h2{font-size:clamp(28px,3.6vw,44px);line-height:1.05;margin-top:10px}
-.block-head p{color:var(--ink-2);max-width:42ch;margin:0}
+.block-head p{color:var(--ink-2);max-width:56ch;margin:0;text-wrap:pretty}
 
 /* работы */
 .case{display:grid;gap:28px;align-items:center;padding:36px 0}
@@ -181,7 +184,7 @@ footer{padding:26px 0 40px;color:var(--ink-3);font-size:14px;display:flex;flex-w
   </section>
 
   <section class="block" id="works">
-    <div class="block-head reveal"><div><div class="eyebrow">Работы</div><h2>Сайты, которые я сделал</h2></div><p id="worksNote"></p></div>
+    <div class="block-head reveal"><div><div class="eyebrow">Работы</div><h2>Сайты, которые я сделал</h2></div></div>
     <div id="cases"></div>
   </section>
 
@@ -246,8 +249,6 @@ footer{padding:26px 0 40px;color:var(--ink-3);font-size:14px;display:flex;flex-w
     niches.length ? `<span><b>${niches.length}</b>${word(niches.length, 'ниша', 'ниши', 'ниш')}</span>` : ''
   ].join('');
   const kinds = new Set(cases.map((c) => c.kind || 'demo'));
-  if (kinds.size > 1) $('worksNote').textContent = [kinds.has('real') && '«Реальный заказ» – за сайт заплатил владелец', kinds.has('own') && '«Сайт на Тильде» – мой собственный сайт на конструкторе', kinds.has('study') && '«Учебный кейс» – задача из обучения', kinds.has('demo') && '«Демо-проект» – сайт, собранный на пробу'].filter(Boolean).join('. ') + '.';
-  else $('worksNote').textContent = real && real < cases.length ? '«Реальный заказ» – сайт, за который заплатил владелец. «Демо-проект» – собранный на пробу, «Учебный кейс» – задача из обучения.' : real ? 'Все работы – реальные заказы.' : 'Демо-проекты: так выглядят сайты, которые я собираю для бизнесов.';
 
   // мессенджеры: ссылка с готовым текстом; для MAX текст копируется в буфер
   const msg = D.message || 'Здравствуйте! Хочу заказать сайт.';
@@ -288,7 +289,7 @@ footer{padding:26px 0 40px;color:var(--ink-3);font-size:14px;display:flex;flex-w
         ${c.mobile ? phone(c, 18 + (i % 3) * 3) : ''}
       </div>
       <div class="case-text">
-        <div class="meta"><span class="badge ${c.kind === 'real' ? 'real' : c.kind === 'study' ? 'study' : c.kind === 'own' ? 'own' : 'demo'}">${c.kind === 'real' ? 'Реальный заказ' : c.kind === 'study' ? 'Учебный кейс' : c.kind === 'own' ? 'Сайт на Тильде' : 'Демо-проект'}</span>${esc([c.niche, c.city].filter(Boolean).join(' · '))}</div>
+        <div class="meta">${c.kind === 'real' ? '<span class="badge real">Реальный заказ</span>' : c.kind === 'study' ? '<span class="badge study">Учебный кейс</span>' : c.kind === 'own' ? '<span class="badge own">Сайт на Тильде</span>' : ''}${esc([c.niche, c.city].filter(Boolean).join(' · '))}</div>
         <h3>${esc(c.title)}</h3>
         ${story(c) ? `<ul class="story">${story(c)}</ul>` : c.about ? `<p style="color:var(--ink-2);margin:14px 0 0">${esc(c.about)}</p>` : ''}
         ${c.quote ? `<blockquote class="quote">«${esc(c.quote)}»<cite>${esc(c.quoteAuthor || 'владелец')}</cite></blockquote>` : ''}
