@@ -154,15 +154,31 @@ section.block[hidden]{display:none}
 .points li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--accent)}
 
 /* отзывы */
-.reviews{display:grid;gap:16px}
-@media (min-width:860px){.reviews{grid-template-columns:1fr 1fr}}
-.review{display:grid;gap:16px;align-content:start;background:var(--soft);border-radius:24px;padding:26px 26px 28px}
+/* отзывы: лента-маркиза, край растворяется, на паузе при наведении и фокусе */
+.reviews{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 3%,#000 97%,transparent 100%)}
+.rev-track{display:flex;align-items:stretch;gap:16px;width:max-content;animation:rev-move var(--rev-dur,40s) linear infinite}
+.reviews:hover .rev-track,.reviews:focus-within .rev-track{animation-play-state:paused}
+@keyframes rev-move{from{transform:translateX(0)}to{transform:translateX(calc(-1 * var(--rev-shift,50%)))}}
+.rev-set{display:flex;align-items:stretch;gap:16px;flex:0 0 auto}
+.review{flex:0 0 var(--rev-card,clamp(280px,34vw,460px));margin:0;display:grid;gap:16px;align-content:start;background:var(--soft);border-radius:24px;padding:24px 26px 26px}
 .review blockquote,.review figcaption{margin:0}
 .review .who{display:flex;align-items:center;gap:14px}
 .review .who img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:0 0 auto;background:var(--line)}
 .review .who b{display:block;font:600 17px/1.25 var(--display)}
 .review .who span{display:block;margin-top:2px;color:var(--ink-3);font-size:14px;line-height:1.35}
 .review p{margin:0;color:var(--ink-2);text-wrap:pretty}
+@media (prefers-reduced-motion:reduce){
+  .reviews{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
+  .rev-track{animation:none}
+  .rev-set[aria-hidden="true"]{display:none}
+}
+@media (max-width:640px){
+  .reviews{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-mask-image:none;mask-image:none}
+  .rev-track{animation:none;gap:12px;align-items:flex-start}
+  .rev-set{gap:12px;align-items:flex-start}
+  .rev-set[aria-hidden="true"]{display:none}
+  .review{flex-basis:min(78vw,330px);scroll-snap-align:start}
+}
 
 /* услуги */
 .price{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
@@ -427,7 +443,7 @@ footer .contacts a{color:inherit;text-decoration:underline;text-decoration-thick
 
   <section class="block" id="reviews">
     <div class="block-head reveal"><div><div class="eyebrow" id="reviewsKicker">Отзывы</div><h2 id="reviewsTitle">Что говорят заказчики</h2></div><p id="reviewsNote">Два сайта из Перми: компания по ремонту деревянных домов и цветочный магазин</p></div>
-    <div class="reviews reveal" id="reviewList">
+    <div class="reviews reveal" id="reviewList"><div class="rev-track" id="revTrack" style="--rev-card: 550px; --rev-shift: 1132px; --rev-dur: 38s;"><div class="rev-set" style="width: 1116px;">
       <figure class="review">
         <figcaption class="who"><img src="assets/review-ildar.webp" alt="Фото: Ильдар" width="56" height="56" loading="lazy"><div><b>Ильдар</b><span>Руководитель компании «Артель мастеров»</span></div></figcaption>
         <blockquote><p>«Благодарю Игоря, за работу над сайтом компании «Артель мастеров». Понравились ответственный подход, оперативность и готовность учитывать наши пожелания. Сотрудничеством доволен, сайт получился современным и удобным. Продолжаем совместную работу над его развитием.»</p></blockquote>
@@ -435,7 +451,23 @@ footer .contacts a{color:inherit;text-decoration:underline;text-decoration-thick
       <figure class="review">
         <figcaption class="who"><img src="assets/review-ekaterina.webp" alt="Фото: Екатерина" width="56" height="56" loading="lazy"><div><b>Екатерина</b><span>Управляющая магазина «Живые цветы» в г. Пермь</span></div></figcaption>
         <blockquote><p>«Хотела сайт „для галочки“ - получила инструмент продаж. Букеты, цены, выбор по поводу и бюджету - всё на виду. Заказ приходит в MAX с составом и телефоном, так что я не трачу ни минуты на уточнения. Клиенты довольны, что быстро, я довольна, что удобно. Если вы ищете человека, который сделает не „красиво“, а „работающе“ - это он. Рекомендую без оговорок»</p></blockquote>
-      </figure></div>
+      </figure></div><div class="rev-set" aria-hidden="true" style="width: 1116px;">
+      <figure class="review">
+        <figcaption class="who"><img src="assets/review-ildar.webp" alt="Фото: Ильдар" width="56" height="56" loading="lazy"><div><b>Ильдар</b><span>Руководитель компании «Артель мастеров»</span></div></figcaption>
+        <blockquote><p>«Благодарю Игоря, за работу над сайтом компании «Артель мастеров». Понравились ответственный подход, оперативность и готовность учитывать наши пожелания. Сотрудничеством доволен, сайт получился современным и удобным. Продолжаем совместную работу над его развитием.»</p></blockquote>
+      </figure>
+      <figure class="review">
+        <figcaption class="who"><img src="assets/review-ekaterina.webp" alt="Фото: Екатерина" width="56" height="56" loading="lazy"><div><b>Екатерина</b><span>Управляющая магазина «Живые цветы» в г. Пермь</span></div></figcaption>
+        <blockquote><p>«Хотела сайт „для галочки“ - получила инструмент продаж. Букеты, цены, выбор по поводу и бюджету - всё на виду. Заказ приходит в MAX с составом и телефоном, так что я не трачу ни минуты на уточнения. Клиенты довольны, что быстро, я довольна, что удобно. Если вы ищете человека, который сделает не „красиво“, а „работающе“ - это он. Рекомендую без оговорок»</p></blockquote>
+      </figure></div><div class="rev-set" aria-hidden="true" style="width: 1116px;">
+      <figure class="review">
+        <figcaption class="who"><img src="assets/review-ildar.webp" alt="Фото: Ильдар" width="56" height="56" loading="lazy"><div><b>Ильдар</b><span>Руководитель компании «Артель мастеров»</span></div></figcaption>
+        <blockquote><p>«Благодарю Игоря, за работу над сайтом компании «Артель мастеров». Понравились ответственный подход, оперативность и готовность учитывать наши пожелания. Сотрудничеством доволен, сайт получился современным и удобным. Продолжаем совместную работу над его развитием.»</p></blockquote>
+      </figure>
+      <figure class="review">
+        <figcaption class="who"><img src="assets/review-ekaterina.webp" alt="Фото: Екатерина" width="56" height="56" loading="lazy"><div><b>Екатерина</b><span>Управляющая магазина «Живые цветы» в г. Пермь</span></div></figcaption>
+        <blockquote><p>«Хотела сайт „для галочки“ - получила инструмент продаж. Букеты, цены, выбор по поводу и бюджету - всё на виду. Заказ приходит в MAX с составом и телефоном, так что я не трачу ни минуты на уточнения. Клиенты довольны, что быстро, я довольна, что удобно. Если вы ищете человека, который сделает не „красиво“, а „работающе“ - это он. Рекомендую без оговорок»</p></blockquote>
+      </figure></div></div></div>
   </section>
 
   <section class="block" id="services">
@@ -597,16 +629,50 @@ footer .contacts a{color:inherit;text-decoration:underline;text-decoration-thick
     </article>`).join('') || '<p style="color:var(--ink-3)">Работы появятся здесь.</p>';
 
   // отзывы: показываем блок, только если отзывы есть в vitrina.json
+  // лента-маркиза: три одинаковых набора, лишние два прячем от скринридера
   const reviews = D.reviews || [];
   if (reviews.length) {
     $('reviews').hidden = false;
     if (D.reviewsTitle) $('reviewsTitle').textContent = D.reviewsTitle;
     if (D.reviewsNote) $('reviewsNote').textContent = D.reviewsNote;
-    if (!$('reviewList').children.length) $('reviewList').innerHTML = reviews.map((r) => `
+    if (!$('reviewList').children.length) {
+      const cards = reviews.map((r) => `
       <figure class="review">
         <figcaption class="who">${r.avatar ? `<img src="${esc(r.avatar)}" alt="Фото: ${esc(r.author)}" width="56" height="56" loading="lazy">` : ''}<div><b>${esc(r.author)}</b>${r.role ? `<span>${esc(r.role)}</span>` : ''}</div></figcaption>
         <blockquote><p>«${esc(r.text)}»</p></blockquote>
       </figure>`).join('');
+      $('reviewList').innerHTML = `<div class="rev-track" id="revTrack">${[0, 1, 2].map((i) => `<div class="rev-set"${i ? ' aria-hidden="true"' : ''}>${cards}</div>`).join('')}</div>`;
+    }
+    // шаг ленты = ширина одного набора + зазор; ширину набора задаём вручную,
+    // иначе flex-контейнер растягивается по max-content и в ленте появляется пустота
+    const track = $('revTrack');
+    if (track) {
+      const sets = [...track.children];
+      const fit = () => {
+        const first = sets[0];
+        const cards = [...first.children];
+        const gapSet = parseFloat(getComputedStyle(first).columnGap) || 16;
+        const gapTrack = parseFloat(getComputedStyle(track).columnGap) || 16;
+        // на компьютере набор ровно по ширине блока: тогда в кадре всегда разные отзывы,
+        // а не один и тот же дважды. на телефоне ширина карточки задана в CSS
+        const box = $('reviewList').clientWidth;
+        if (box > 641) {
+          const cardW = Math.max(280, Math.min(560, Math.floor((box - gapSet * (cards.length - 1)) / cards.length)));
+          track.style.setProperty("--rev-card", cardW + "px");
+          first.style.width = "auto";
+          sets.forEach((s) => { s.style.width = "auto"; });
+        }
+        const setW = Math.round(cards.reduce((n, c) => n + c.getBoundingClientRect().width, 0) + gapSet * (cards.length - 1));
+        if (!setW) return;
+        sets.forEach((s) => { s.style.width = setW + "px"; });
+        track.style.setProperty("--rev-shift", Math.round(setW + gapTrack) + "px");
+        track.style.setProperty("--rev-dur", Math.min(70, Math.max(20, Math.round((setW + gapTrack) / 30))) + "s");
+      };
+      fit();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+      let t;
+      addEventListener("resize", () => { clearTimeout(t); t = setTimeout(fit, 200); });
+    }
   }
 
   if (!$('price').children.length) $('price').innerHTML = (D.services || []).map((s) => `<li><h3>${esc(s.title)}</h3><p>${esc(s.desc || '')}</p><span class="sum">${esc(s.price || 'по запросу')}${s.term ? `<small>${esc(s.term)}</small>` : ''}</span></li>`).join('');
