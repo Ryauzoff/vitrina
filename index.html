@@ -166,17 +166,18 @@ section.block[hidden]{display:none}
 .review .who b{display:block;font:600 17px/1.25 var(--display)}
 .review .who span{display:block;margin-top:2px;color:var(--ink-3);font-size:14px;line-height:1.35}
 .review p{margin:0;color:var(--ink-2);text-wrap:pretty}
-@media (prefers-reduced-motion:reduce){
-  .reviews{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
-  .rev-track{animation:none}
+/* телефон и режим без анимации: отзывы идут столбиком, без ленты и без выглядываний */
+@media (prefers-reduced-motion:reduce),
+       (max-width:640px){
+  .reviews{overflow:visible;-webkit-mask-image:none;mask-image:none}
+  .rev-track{display:block;animation:none;width:auto}
+  .rev-set{display:block;width:auto!important;gap:0}
   .rev-set[aria-hidden="true"]{display:none}
-}
-@media (max-width:640px){
-  .reviews{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-mask-image:none;mask-image:none}
-  .rev-track{animation:none;gap:12px;align-items:flex-start}
-  .rev-set{gap:12px;align-items:flex-start}
-  .rev-set[aria-hidden="true"]{display:none}
-  .review{flex-basis:min(78vw,330px);scroll-snap-align:start}
+  .review{width:auto;max-width:none;margin:0 0 14px;padding:22px 20px 24px}
+  .review .who{gap:12px}
+  .review .who img{width:44px;height:44px}
+  .review .who b{font-size:16px}
+  .review p{font-size:15.5px;line-height:1.5}
 }
 
 /* услуги */
